@@ -34,7 +34,7 @@ jobs:
 
 
       - name: Get project version
-        uses: SneaksAndData/github-actions/generate_version@e3f4ea513c548adf4e774364872966d0d4a3d2fe # v0.1.12
+        uses: SneaksAndData/github-actions/generate_version@31b76f0228d0e2cbf658dba8f44bfee7e606e436 # v0.1.14
         id: current_version
 
       - name: Set up variables
@@ -63,14 +63,14 @@ jobs:
           aws-region: us-east-1
 
       - name: Log in to the GitHub Container Registry
-        uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4.6.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Login to Amazon ECR Public
-        uses: aws-actions/amazon-ecr-login@03f1aad4c6c7ffd436567f42f9384779290529bd # v2.1.7
+        uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
         with:
           registry-type: public
 
